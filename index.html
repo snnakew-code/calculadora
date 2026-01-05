@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Policia BZK — Painel Penal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">IR</div>
+        <div class="title">Policia BZK</div>
+      </div>
+
+      <div class="search">
+        <input id="searchInput" placeholder="Buscar crime..." />
+      </div>
+
+      <nav id="categories" class="categories"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btnClearAll" class="btn small outline">Limpar Seleção</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="main-header">
+        <div class="left">
+          <h1>⚖️ Painel — Calculadora Penal</h1>
+          <p class="muted">Preencha os dados do preso, selecione crimes e calcule penas.</p>
+        </div>
+        <div class="right">
+          <button id="btnCopy" class="btn primary">📋 Copiar para Discord</button>
+          <button id="btnReset" class="btn danger">🗑️ Limpar</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- Lista de crimes -->
+        <div class="col crimes-col">
+          <div class="card">
+            <h3>Lista de Crimes</h3>
+            <div id="crimeList" class="crime-list"></div>
+          </div>
+          <div class="card small">
+            <h4>Search Results</h4>
+            <div id="searchResults" class="crime-list"></div>
+          </div>
+        </div>
+
+        <!-- Dados do preso / atenuantes / selecionados -->
+        <div class="col control-col">
+          <div class="card">
+            <h3>Dados do Preso</h3>
+            <label>Nome</label>
+            <input id="nome" placeholder="Nome do Preso" />
+            <label>RG</label>
+            <input id="rg" placeholder="RG do Preso" />
+          </div>
+
+          <div class="card">
+            <h3>Atenuantes / Agravantes</h3>
+            <div class="toggles">
+              <label><input type="checkbox" id="primario"> Réu primário (-30%)</label>
+              <label><input type="checkbox" id="colaboracao"> Colaboração / Bom comportamento (-10%)</label>
+              <label><input type="checkbox" id="confronto"> Confronto armado (+20%)</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Crimes Selecionados</h3>
+            <div id="selectedList" class="selected-list">Nenhum crime selecionado</div>
+            <div class="actions">
+              <button id="calcBtn" class="btn primary wide">⚖️ Calcular Penas</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultado -->
+        <div class="col result-col">
+          <div class="card result-card big-result">
+            <h3>📄 Resultado Final</h3>
+            <div id="resultado" class="resultado pretty-result">Nenhum cálculo ainda.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* ===== RESET & BASE ===== */
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#071723;color:#e9f6ff}
+.app{display:flex;min-height:100vh}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:260px;background:linear-gradient(0deg,#071827,#071827);padding:20px;border-right:1px solid rgba(255,255,255,0.02);
+  display:flex;flex-direction:column;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#0b5cff,#1b8cff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#02101a;font-size:18px;box-shadow:0 6px 18px rgba(11,92,255,0.12)}
+.title{font-weight:700;font-size:14px}
+.search input{width:100%;padding:10px;border-radius:8px;border:none;background:#071a2a;color:#9fb8d6}
+.categories{flex:1;overflow:auto;padding-right:6px}
+.category-btn{display:flex;align-items:center;justify-content:space-between;padding:10px;margin:8px 0;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.02);cursor:pointer;color:#9fb8d6}
+.category-btn:hover{background:rgba(62,161,255,0.04);color:#dff0ff}
+.sidebar-footer{display:flex;gap:8px}
+
+/* ===== MAIN ===== */
+.main{flex:1;display:flex;flex-direction:column}
+.main-header{display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+.main-header h1{margin:0;color:#0b5cff}
+.muted{color:#9fb8d6;margin-top:6px;font-size:13px}
+.content{display:flex;gap:18px;padding:0 28px 28px}
+
+/* ===== COLUMNS ===== */
+.col{display:flex;flex-direction:column;gap:12px}
+.crimes-col{flex:1;min-width:380px}
+.control-col{width:340px}
+.result-col{width:420px}
+
+/* ===== CARDS ===== */
+.card{background:linear-gradient(180deg,#0f2a43,rgba(10,30,48,0.7));padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(2,8,18,0.6);border:1px solid rgba(255,255,255,0.02)}
+.card h3{margin:0 0 8px 0;color:#0b5cff}
+.small{padding:10px}
+.crime-list{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.crime{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+.crime .meta{font-size:13px;color:#9fb8d6}
+.add-btn{padding:6px 10px;border-radius:6px;border:none;background:rgba(11,92,255,0.12);color:#0b5cff;cursor:pointer}
+
+/* small card */
+.card.small h4{margin:0 0 8px 0}
+
+/* inputs */
+input, textarea, select{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px;color:#9fb8d6;width:100%}
+label{display:block;margin-top:8px;font-size:13px;color:#9fb8d6}
+
+/* selected list */
+.selected-list{display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto}
+.selected-item{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+.btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;background:rgba(255,255,255,0.03);color:#cfe8ff}
+.btn.small{padding:6px 8px;font-size:13px}
+.btn.primary{background:linear-gradient(90deg,#0b5cff,#1b8cff);color:#02101a;font-weight:700}
+.btn.danger{background:linear-gradient(90deg,#ff4d4f,#ff6b6b);color:#fff}
+.btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+.btn.wide{width:100%}
+
+/* result */
+.big-result{border:1px solid #0b5cff33;box-shadow:0 0 12px #0b5cff33}
+.pretty-result{background:#0d1b28;border:1px solid #16314b;padding:16px;border-radius:8px;min-height:320px;line-height:1.5;white-space:pre-line;color:#dff5ff;overflow:auto;font-size:15px}
+.pretty-result .title{font-weight:700;color:#9fd2ff;margin-bottom:8px}
+
+/* responsive */
+@media (max-width:1100px){
+  .container{padding:10px}
+  .control-col,.result-col{width:100%}
+  .content{flex-direction:column}
+  .sidebar{display:none}
+}
